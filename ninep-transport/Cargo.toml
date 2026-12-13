@@ -52,3 +52,15 @@ required-features = ["std"]
 [[test]]
 name = "driver_tcp"
 required-features = ["std"]
+
+[[test]]
+name = "memory_io"
+required-features = ["std"]
+
+[[test]]
+name = "transport_equiv"
+required-features = ["std"]
+
+[[test]]
+name = "unix_io"
+required-features = ["std"]
