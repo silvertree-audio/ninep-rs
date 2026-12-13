@@ -1,0 +1,42 @@
+[package]
+name = "ninep-client"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "Bounded portable 9P2000 client state without IO or application policy."
+
+[features]
+default = ["std"]
+std = ["ninep-wire/std", "ninep-transport/std"]
+
+[dependencies]
+ninep-wire = { workspace = true, default-features = false }
+ninep-transport = { workspace = true, default-features = false }
+
+[dev-dependencies]
+ninep-server = { workspace = true, default-features = false }
+
+[[example]]
+name = "tcp_hello"
+required-features = ["std"]
+
+[[example]]
+name = "replay_lifecycle"
+required-features = ["std"]
+
+[[test]]
+name = "port"
+required-features = ["std"]
+
+[[test]]
+name = "port_review"
+required-features = ["std"]
+
+[[test]]
+name = "tcp_pending"
+required-features = ["std"]

@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["ninep-wire", "ninep-transport", "ninep-client", "ninep-server"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/silvertree-audio/ninep-rs"
+keywords = ["9p", "9p2000", "plan9", "sans-io"]
+categories = ["network-programming", "filesystem"]
+
+[workspace.dependencies]
+ninep-wire = { path = "ninep-wire", version = "0.1.0" }
+ninep-transport = { path = "ninep-transport", version = "0.1.0" }
+ninep-server = { path = "ninep-server", version = "0.1.0" }

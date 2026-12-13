@@ -1,0 +1,54 @@
+[package]
+name = "ninep-transport"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "Bounded incremental 9P framing and acknowledged output ownership, independent of IO and applications."
+
+[features]
+default = ["std"]
+std = ["ninep-wire/std"]
+
+[dependencies]
+ninep-wire = { workspace = true, default-features = false }
+
+[[test]]
+name = "driver_boundaries"
+required-features = ["std"]
+
+[[test]]
+name = "driver_closed"
+required-features = ["std"]
+
+[[test]]
+name = "driver_deadlines"
+required-features = ["std"]
+
+[[test]]
+name = "driver_feature"
+required-features = ["std"]
+
+[[test]]
+name = "driver_independent"
+required-features = ["std"]
+
+[[test]]
+name = "driver_io"
+required-features = ["std"]
+
+[[test]]
+name = "driver_readiness"
+required-features = ["std"]
+
+[[test]]
+name = "driver_readiness_review"
+required-features = ["std"]
+
+[[test]]
+name = "driver_tcp"
+required-features = ["std"]

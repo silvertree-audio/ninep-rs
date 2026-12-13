@@ -1,0 +1,27 @@
+[package]
+name = "ninep-server"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "Bounded application-independent 9P2000 server state and read-only hello backend."
+
+[features]
+default = ["std"]
+std = ["ninep-wire/std", "ninep-transport/std"]
+
+[dependencies]
+ninep-wire = { workspace = true, default-features = false }
+ninep-transport = { workspace = true, default-features = false }
+
+[[example]]
+name = "hello_tcp"
+required-features = ["std"]
+
+[[test]]
+name = "tcp_pending"
+required-features = ["std"]
