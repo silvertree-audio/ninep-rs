@@ -214,6 +214,17 @@ impl QidMapper {
         Ok(())
     }
 
+    /// Removes all synthetic Qid mappings associated with `target`, returning how many entries
+    /// were pruned.
+    ///
+    /// Monotonic `next_path` allocation is preserved so retired synthetic Qid paths are never
+    /// reused for subsequent targets.
+    pub fn remove_target(&mut self, target: TargetId) -> usize {
+        let before = self.by_target.len();
+        self.by_target.retain(|(tid, _), _| *tid != target);
+        before - self.by_target.len()
+    }
+
     fn alloc_path(&mut self) -> Result<u64, NamespaceBackendError> {
         if self.len() >= self.max_qids {
             return Err(NamespaceBackendError::QidLimitExceeded { max: self.max_qids });
@@ -710,8 +721,10 @@ impl NamespaceBackend {
         Ok(())
     }
 
-    /// Unregisters and returns the [`MountTarget`] associated with `id`, if present.
+    /// Unregisters and returns the [`MountTarget`] associated with `id`, if present, pruning any
+    /// synthetic Qid mappings retained for `id`.
     pub fn unregister_target(&mut self, id: TargetId) -> Option<Box<dyn MountTarget>> {
+        self.qids.remove_target(id);
         self.targets.remove(&id)
     }
 

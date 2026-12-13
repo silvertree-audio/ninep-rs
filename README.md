@@ -27,10 +27,11 @@ Add the crates you need from Git (pinned to a release tag):
 
 ```toml
 [dependencies]
-ninep-wire = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.1.0" }
-ninep-transport = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.1.0" }
-ninep-client = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.1.0" }
-ninep-server = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.1.0" }
+ninep-wire = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.2.0" }
+ninep-transport = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.2.0" }
+ninep-client = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.2.0" }
+ninep-server = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.2.0" }
+ninep-ns = { git = "https://github.com/silvertree-audio/ninep-rs", tag = "v0.2.0" }
 ```
 
 ## `no_std` Support

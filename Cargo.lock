@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "ninep-client"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ninep-server",
  "ninep-transport",
@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "ninep-ns"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ninep-client",
  "ninep-server",
@@ -23,7 +23,7 @@ dependencies = [
 
 [[package]]
 name = "ninep-server"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ninep-transport",
  "ninep-wire",
@@ -31,11 +31,11 @@ dependencies = [
 
 [[package]]
 name = "ninep-transport"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ninep-wire",
 ]
 
 [[package]]
 name = "ninep-wire"
-version = "0.1.0"
+version = "0.2.0"

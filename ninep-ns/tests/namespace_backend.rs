@@ -2105,3 +2105,82 @@ fn async_pending_attach_and_pending_read_complete_cleanly() {
     assert_eq!(h.server.backend().active_target_fids(), 0);
     assert_eq!(h.server.backend().active_pending_ops(), 0);
 }
+
+#[test]
+fn unregister_target_prunes_qids_across_churn_past_max_qids() {
+    let mut ns = Namespace::new(NamespaceLimits::default()).unwrap();
+    let root_id = TargetId(1);
+    ns.mount(
+        "/",
+        root_id,
+        "/",
+        MountMode::Replace,
+        MountFlags::read_only(),
+    )
+    .unwrap();
+
+    let limits = NamespaceBackendLimits {
+        max_qids: 8,
+        ..NamespaceBackendLimits::default()
+    };
+    let mut backend = NamespaceBackend::new(ns, limits).unwrap();
+    backend
+        .register_target(
+            root_id,
+            Box::new(LocalBackendTarget::new(HelloBackend, LocalTargetLimits::default()).unwrap()),
+        )
+        .unwrap();
+
+    let mut h = ClientHarness::new(backend);
+    h.attach(1, "/");
+    let baseline_qids = h.server.backend().qid_count();
+    let mut seen_hello_paths = std::collections::BTreeSet::new();
+
+    // Churn 24 distinct targets (3x max_qids = 8): unregister_target must prune Qid mappings
+    // without reusing previously allocated synthetic Qid paths.
+    for round in 0..24u64 {
+        let dyn_id = TargetId(100 + round);
+        h.server
+            .backend_mut()
+            .register_target(
+                dyn_id,
+                Box::new(
+                    LocalBackendTarget::new(HelloBackend, LocalTargetLimits::default()).unwrap(),
+                ),
+            )
+            .unwrap();
+        h.server
+            .backend_mut()
+            .namespace_mut()
+            .mount(
+                "/dyn",
+                dyn_id,
+                "/",
+                MountMode::Replace,
+                MountFlags::read_only(),
+            )
+            .unwrap();
+
+        let qids = h.walk(1, 2, &["dyn", "hello"]);
+        assert_eq!(qids.len(), 2);
+        assert!(
+            seen_hello_paths.insert(qids[1].path),
+            "synthetic Qid path {} was reused on round {round}",
+            qids[1].path
+        );
+        assert!(h.server.backend().qid_count() <= limits.max_qids);
+
+        h.clunk(2);
+        h.server
+            .backend_mut()
+            .namespace_mut()
+            .unmount("/dyn", None)
+            .unwrap();
+        assert!(h.server.backend_mut().unregister_target(dyn_id).is_some());
+        assert_eq!(h.server.backend().qid_count(), baseline_qids);
+    }
+
+    h.clunk(1);
+    assert_eq!(h.server.backend().active_target_fids(), 0);
+    assert_eq!(h.server.backend().active_pending_ops(), 0);
+}

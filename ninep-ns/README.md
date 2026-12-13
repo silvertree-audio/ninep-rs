@@ -31,6 +31,19 @@ Its dependencies are `ninep-wire`, `ninep-transport`, `ninep-client`, and
   subtrees, `MCREATE` routing, read-only enforcement, `Tflush` cancellation,
   and per-target fault isolation.
 
+## Design Notes
+
+- **No synthetic ancestor directories**: Attaching `"/"` requires an active
+  mount at `"/"`, and reading `"/"` returns only entries from the root target
+  (matching Plan 9 semantics). Consumers mounting subtrees such as `/mnt/a`
+  should mount a small static read-only directory backend at `"/"` containing
+  the stub mount-point directories.
+- **Per-session ownership**: `NamespaceBackend` is designed for single-session
+  ownership inside `ServerCore` (`retire_epoch` retires all registered targets).
+  Multi-client proxies should instantiate one `NamespaceBackend` per upstream
+  client connection, with each session's `LocalBackendTarget` wrapping a handle
+  into shared service state.
+
 ## Verification
 
 From the workspace root:
