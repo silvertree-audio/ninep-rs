@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ninep-wire", "ninep-transport", "ninep-client", "ninep-server"]
+members = ["ninep-wire", "ninep-transport", "ninep-client", "ninep-server", "ninep-ns"]
 
 [workspace.package]
 edition = "2024"

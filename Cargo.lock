@@ -12,6 +12,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ninep-ns"
+version = "0.1.0"
+dependencies = [
+ "ninep-wire",
+]
+
+[[package]]
 name = "ninep-server"
 version = "0.1.0"
 dependencies = [
