@@ -30,6 +30,7 @@ struct Stats {
     reads: Vec<(u64, u64)>,
     retired: Vec<u64>,
     cancels: Vec<u64>,
+    controls: usize,
 }
 enum Command {
     Event(u64, Event),
@@ -72,7 +73,7 @@ impl Worker {
                     }
                 }
                 for command in rx.try_iter().take(4) {
-                    if let Some((_, h)) = peers.first() {
+                    if let Some((c, h)) = peers.first() {
                         match command {
                             Command::Event(offset, event) => {
                                 let id = h
@@ -103,6 +104,7 @@ impl Worker {
                                     reads,
                                     retired: s.retired.iter().map(|r| r.0).collect(),
                                     cancels: s.cancels.clone(),
+                                    controls: c.port().usage().controls,
                                 });
                             }
                         }
@@ -262,6 +264,18 @@ fn real_core_pending_reads_write_flush_and_second_connection_progress() {
     a.send(20, Request::Flush { oldtag: 10 });
     a.send(21, Request::Flush { oldtag: 20 });
     a.send(22, Request::Flush { oldtag: 10 });
+    let until = Instant::now() + BOUND;
+    loop {
+        let stats = worker.stats();
+        if stats.cancels == [cancelled] && stats.controls == 3 {
+            break;
+        }
+        assert!(
+            Instant::now() < until,
+            "owned TCP flushes were not admitted before normal completion"
+        );
+        thread::sleep(Duration::from_millis(5));
+    }
     worker.event(0, Event::Normal);
     assert_eq!(
         a.read(),
