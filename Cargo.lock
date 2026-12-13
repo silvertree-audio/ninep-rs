@@ -15,6 +15,9 @@ dependencies = [
 name = "ninep-ns"
 version = "0.1.0"
 dependencies = [
+ "ninep-client",
+ "ninep-server",
+ "ninep-transport",
  "ninep-wire",
 ]
 

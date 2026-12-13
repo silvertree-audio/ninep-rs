@@ -12,7 +12,15 @@ description = "Bounded sans-IO Plan 9 namespaces, union directories, and composa
 
 [features]
 default = ["std"]
-std = ["ninep-wire/std"]
+std = [
+    "ninep-wire/std",
+    "ninep-transport/std",
+    "ninep-client/std",
+    "ninep-server/std",
+]
 
 [dependencies]
 ninep-wire = { workspace = true, default-features = false }
+ninep-transport = { workspace = true, default-features = false }
+ninep-client = { workspace = true, default-features = false }
+ninep-server = { workspace = true, default-features = false }

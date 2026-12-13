@@ -14,3 +14,4 @@ categories = ["network-programming", "filesystem"]
 ninep-wire = { path = "ninep-wire", version = "0.1.0" }
 ninep-transport = { path = "ninep-transport", version = "0.1.0" }
 ninep-server = { path = "ninep-server", version = "0.1.0" }
+ninep-client = { path = "ninep-client", version = "0.1.0" }

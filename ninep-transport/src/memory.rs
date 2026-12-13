@@ -138,10 +138,13 @@ impl Read for MemoryIo {
             return Ok(0);
         }
         let mut ring = lock_ring(&self.inbound);
+        if ring.reader_closed {
+            return Ok(0);
+        }
         if ring.len > 0 {
             return Ok(ring.read(bytes));
         }
-        if ring.writer_closed || ring.reader_closed {
+        if ring.writer_closed {
             return Ok(0);
         }
         Err(io::ErrorKind::WouldBlock.into())
