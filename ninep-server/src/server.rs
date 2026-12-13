@@ -393,6 +393,9 @@ impl<B: Backend> ServerCore<B> {
     pub fn backend(&self) -> &B {
         &self.backend
     }
+    pub fn backend_mut(&mut self) -> &mut B {
+        &mut self.backend
+    }
     pub fn fids(&self) -> &FidTable<B::Fid> {
         &self.fids
     }

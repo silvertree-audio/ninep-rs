@@ -8,11 +8,15 @@ use core::fmt;
 mod decoder;
 #[cfg(feature = "std")]
 mod driver;
+#[cfg(feature = "std")]
+mod memory;
 mod output;
 #[cfg(feature = "std")]
 mod port;
 #[cfg(feature = "std")]
 mod tcp;
+#[cfg(all(feature = "std", unix))]
+mod unix;
 pub use decoder::DecodeError;
 pub use decoder::Feed;
 pub use decoder::FrameDecoder;
@@ -30,6 +34,8 @@ pub use driver::Termination;
 pub use driver::WaitInterest;
 #[cfg(feature = "std")]
 pub use driver::WaitOutcome;
+#[cfg(feature = "std")]
+pub use memory::MemoryIo;
 pub use output::FrameId;
 pub use output::OutputQueue;
 pub use output::QueueLimits;
@@ -43,6 +49,8 @@ pub use port::PortState;
 pub use port::ProtocolPort;
 #[cfg(feature = "std")]
 pub use tcp::TcpIo;
+#[cfg(all(feature = "std", unix))]
+pub use unix::UnixIo;
 
 /// Local configuration, malformed input, capacity, or acknowledgement failure.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

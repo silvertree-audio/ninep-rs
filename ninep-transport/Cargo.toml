@@ -1,6 +1,6 @@
 [package]
 name = "ninep-transport"
-version = "0.1.0"
+version = "0.2.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -51,4 +51,16 @@ required-features = ["std"]
 
 [[test]]
 name = "driver_tcp"
+required-features = ["std"]
+
+[[test]]
+name = "memory_io"
+required-features = ["std"]
+
+[[test]]
+name = "transport_equiv"
+required-features = ["std"]
+
+[[test]]
+name = "unix_io"
 required-features = ["std"]
