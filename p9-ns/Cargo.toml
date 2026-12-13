@@ -1,0 +1,26 @@
+[package]
+name = "p9-ns"
+version = "0.3.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "Bounded sans-IO Plan 9 namespaces, union directories, and composable 9P2000 proxy backend."
+
+[features]
+default = ["std"]
+std = [
+    "p9-wire/std",
+    "p9-transport/std",
+    "p9-client/std",
+    "p9-server/std",
+]
+
+[dependencies]
+p9-wire = { workspace = true, default-features = false }
+p9-transport = { workspace = true, default-features = false }
+p9-client = { workspace = true, default-features = false }
+p9-server = { workspace = true, default-features = false }

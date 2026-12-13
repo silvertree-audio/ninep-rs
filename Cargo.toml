@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ninep-wire", "ninep-transport", "ninep-client", "ninep-server", "ninep-ns"]
+members = ["p9-wire", "p9-transport", "p9-client", "p9-server", "p9-ns"]
 
 [workspace.package]
 edition = "2024"
@@ -11,7 +11,7 @@ keywords = ["9p", "9p2000", "plan9", "sans-io"]
 categories = ["network-programming", "filesystem"]
 
 [workspace.dependencies]
-ninep-wire = { path = "ninep-wire", version = "0.2.0" }
-ninep-transport = { path = "ninep-transport", version = "0.2.0" }
-ninep-server = { path = "ninep-server", version = "0.2.0" }
-ninep-client = { path = "ninep-client", version = "0.2.0" }
+p9-wire = { path = "p9-wire", version = "0.3.0" }
+p9-transport = { path = "p9-transport", version = "0.3.0" }
+p9-server = { path = "p9-server", version = "0.3.0" }
+p9-client = { path = "p9-client", version = "0.3.0" }
