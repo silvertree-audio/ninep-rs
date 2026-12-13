@@ -3,10 +3,12 @@
 Portable bounded 9P framing, output ownership and a nonblocking connection
 driver. The only dependency is `ninep-wire`. `FrameDecoder` and `OutputQueue`
 are `#![no_std]` (requiring `alloc`); `Connection`, `ProtocolPort`,
-`NonblockingIo`, and `TcpIo` are enabled by the default `std` feature.
+`NonblockingIo`, `TcpIo`, `MemoryIo`, and (on Unix) `UnixIo` are enabled by the
+default `std` feature.
 Protocol cores supply semantic state through `ProtocolPort`; this crate has no
-editor, authentication, TLS or async runtime dependency. It includes an owned
-nonblocking `TcpStream` adapter, not a listener or protocol client/server.
+editor, authentication, TLS or async runtime dependency. It includes owned
+nonblocking `TcpIo`, `MemoryIo`, and Unix `UnixIo` adapters, not a listener or
+protocol client/server.
 
 `FrameDecoder::new(max_frame)` accepts `7..=ninep_wire::MAX_FRAME`. The protocol
 negotiation minimum of 256 is a separate connection policy. `feed(&[u8])`
