@@ -3,39 +3,39 @@
 version = 4
 
 [[package]]
-name = "ninep-client"
-version = "0.2.0"
+name = "p9-client"
+version = "0.3.0"
 dependencies = [
- "ninep-server",
- "ninep-transport",
- "ninep-wire",
+ "p9-server",
+ "p9-transport",
+ "p9-wire",
 ]
 
 [[package]]
-name = "ninep-ns"
-version = "0.2.0"
+name = "p9-ns"
+version = "0.3.0"
 dependencies = [
- "ninep-client",
- "ninep-server",
- "ninep-transport",
- "ninep-wire",
+ "p9-client",
+ "p9-server",
+ "p9-transport",
+ "p9-wire",
 ]
 
 [[package]]
-name = "ninep-server"
-version = "0.2.0"
+name = "p9-server"
+version = "0.3.0"
 dependencies = [
- "ninep-transport",
- "ninep-wire",
+ "p9-transport",
+ "p9-wire",
 ]
 
 [[package]]
-name = "ninep-transport"
-version = "0.2.0"
+name = "p9-transport"
+version = "0.3.0"
 dependencies = [
- "ninep-wire",
+ "p9-wire",
 ]
 
 [[package]]
-name = "ninep-wire"
-version = "0.2.0"
+name = "p9-wire"
+version = "0.3.0"

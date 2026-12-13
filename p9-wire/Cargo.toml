@@ -1,0 +1,15 @@
+[package]
+name = "p9-wire"
+version = "0.3.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "Bounded 9P2000 wire framing and request codec, independent of applications and transports."
+
+[features]
+default = ["std"]
+std = []
